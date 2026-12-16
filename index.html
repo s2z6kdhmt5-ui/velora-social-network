@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111011">
+  <meta name="description" content="VELORA — пространство твоих историй, вдохновения и общения.">
+  <title>VELORA — social club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-grain"></div>
+    <div class="auth-aside">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PEOPLE. YOUR SPACE.</div>
+      <div class="auth-poster">
+        <span class="poster-small">A PLACE TO<br>BE YOURSELF</span>
+        <span class="poster-word">VELO<br>RA<span class="poster-star">✳</span></span>
+        <span class="poster-foot">SHARE THE MOMENT<br>KEEP THE FEELING.</span>
+      </div>
+      <p class="auth-aside-note">Не просто лента.<br>Твоя маленькая вселенная.</p>
+    </div>
+    <form id="auth-form" class="auth-card">
+      <div class="brand brand-large"><span class="brand-mark">V</span><span>VELORA</span></div>
+      <p class="auth-kicker">A SOCIAL CLUB FOR EVERY SIDE OF YOU</p>
+      <h1>Твоё место<br>быть <em>собой.</em></h1>
+      <p class="auth-copy">Делись моментами, находи близких по духу и создавай своё пространство.</p>
+      <label class="field-label" for="auth-email">Электронная почта</label>
+      <input id="auth-email" type="email" placeholder="name@example.com" autocomplete="email" required>
+      <label class="field-label" for="auth-password">Пароль</label>
+      <input id="auth-password" type="password" placeholder="Не менее 6 символов" minlength="6" autocomplete="current-password" required>
+      <label class="field-label hidden" for="auth-username" id="username-label">Имя пользователя</label>
+      <input id="auth-username" class="hidden" type="text" placeholder="Как тебя называть?" maxlength="30" autocomplete="nickname">
+      <button id="auth-submit" class="primary-btn auth-submit" type="submit">Войти в VELORA <span>↗</span></button>
+      <button id="auth-toggle" class="link-btn" type="button">Впервые здесь? <b>Создать аккаунт</b></button>
+      <p id="auth-message" class="form-message" role="status"></p>
+      <div class="auth-legal">Продолжая, ты соглашаешься быть добрее к себе и другим ♡</div>
+    </form>
+    <div class="auth-bottom">VELORA SOCIAL CLUB <span>© 2026</span></div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="home"><span class="brand-mark">V</span><span>VELORA<span class="brand-period">.</span></span></a>
+      <div class="side-label">DISCOVER</div>
+      <nav>
+        <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span><span>Лента</span><i>01</i></button>
+        <button class="nav-item" data-page="reels"><span class="nav-icon">▷</span><span>Короткие видео</span><i>02</i></button>
+        <button class="nav-item" data-page="communities"><span class="nav-icon">✳</span><span>Сообщества</span><i>03</i></button>
+        <a class="nav-item" href="chat.html"><span class="nav-icon">↗</span><span>Сообщения</span><i>04</i></a>
+      </nav>
+      <div class="side-label side-label-lower">YOUR SPACE</div>
+      <nav>
+        <button class="nav-item" data-page="profile"><span class="nav-icon">◉</span><span>Мой профиль</span><i>05</i></button>
+        <button class="nav-item hidden" id="admin-nav" data-page="admin"><span class="nav-icon">⌘</span><span>Администрирование</span><i>06</i></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-note"><span class="side-note-star">✳</span><p>Твоя история<br>имеет значение.</p><small>MAKE IT YOURS</small></div>
+        <button id="logout-btn" class="nav-item logout"><span class="nav-icon">↗</span><span>Выйти</span></button>
+        <div class="sidebar-copyright">VELORA / SOCIAL CLUB</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand brand"><span class="brand-mark">V</span><span>VELORA<span class="brand-period">.</span></span></div>
+        <div class="topbar-context"><span class="live-dot"></span> YOUR DAILY DOSE OF CONNECTION</div>
+        <div class="topbar-user"><span id="header-username"></span><span id="header-avatar" class="avatar">V</span></div>
+      </header>
+
+      <section id="page-home" class="page home-layout">
+        <div class="content-column">
+          <div class="page-intro">
+            <div><div class="eyebrow"><span class="eyebrow-dot"></span> THE COMMUNITY FEED</div><h1>Твоя лента<span class="pink-dot">.</span></h1><p>Моменты, мысли и люди, которые делают день ярче.</p></div>
+            <div class="intro-index">VOL. 01<br><b>2026</b></div>
+          </div>
+          <div class="stories panel">
+            <div class="stories-heading"><span>СЕЙЧАС В VELORA</span><span class="stories-live">● LIVE</span></div>
+            <div class="stories-row">
+              <div class="story"><div class="story-ring add-story">＋</div><small>Твоя история</small></div>
+              <div class="story"><div class="story-ring">V</div><small>Velora daily</small></div>
+              <div class="story"><div class="story-ring story-two">✳</div><small>Вдохновение</small></div>
+              <div class="story"><div class="story-ring story-three">♡</div><small>Близкие</small></div>
+              <div class="story story-extra"><div class="story-ring story-four">✦</div><small>Открытия</small></div>
+            </div>
+          </div>
+          <form id="post-form" class="panel composer">
+            <div class="composer-top"><span id="composer-avatar" class="avatar">V</span><div class="composer-prompt"><span class="composer-label">ТВОЙ МОМЕНТ</span><input id="post-text" placeholder="Что хочется сохранить сегодня?" maxlength="2000"></div></div>
+            <div class="composer-bottom">
+              <label class="upload-label"><span>▧</span> Добавить фото <input id="post-image" type="file" accept="image/*" hidden></label>
+              <span id="post-file-name" class="muted file-name"></span>
+              <button class="primary-btn small-btn" type="submit">Поделиться <span>↗</span></button>
+            </div>
+          </form>
+          <div class="feed-heading"><span>СВЕЖИЕ ИСТОРИИ</span><span class="feed-heading-line"></span><span class="feed-heading-note">СООБЩЕСТВО VELORA</span></div>
+          <div id="feed" class="feed"><div class="empty-state">Собираем для тебя моменты…</div></div>
+        </div>
+        <aside class="right-column">
+          <div class="editorial-card">
+            <div class="editorial-top"><span>VELORA EDITION</span><span>№ 001</span></div>
+            <div class="editorial-art"><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-spark">✳</span><span class="art-word">BE<br>REAL<span>.</span></span><small>YOUR WORLD<br>YOUR RULES</small></div>
+            <div class="editorial-bottom"><span>SPACE TO CONNECT</span><span>↗</span></div>
+          </div>
+          <div class="welcome-card panel">
+            <div class="welcome-icon">✳</div><div class="eyebrow">A LITTLE REMINDER</div><h3>Будь здесь<br><em>настоящим.</em></h3><p>Делись тем, что вдохновляет. Поддерживай тех, кто рядом. Создавай своё.</p>
+            <a class="text-link" href="chat.html">Перейти к общению <span>↗</span></a>
+          </div>
+          <div class="side-quote"><span>“</span><p>Collect moments,<br>not expectations.</p><small>— VELORA NOTEBOOK</small></div>
+        </aside>
+      </section>
+
+      <section id="page-reels" class="page hidden">
+        <div class="section-heading"><div><div class="eyebrow">WATCH / FEEL / REPEAT</div><h1>Короткий формат<span class="pink-dot">.</span></h1><p class="muted">Истории в движении — листай, вдохновляйся, создавай.</p></div>
+          <label class="primary-btn upload-video-btn">＋ Загрузить видео<input id="reel-file" type="file" accept="video/*" hidden></label>
+        </div>
+        <div id="reels-list" class="reels-grid"></div>
+      </section>
+
+      <section id="page-communities" class="page hidden">
+        <div class="section-heading"><div><div class="eyebrow">FIND YOUR PEOPLE</div><h1>Круги интересов<span class="pink-dot">.</span></h1><p class="muted">Маленькие сообщества с большими идеями.</p></div></div>
+        <form id="community-form" class="panel inline-form">
+          <div class="form-symbol">✳</div><div class="community-fields"><input id="community-name" placeholder="Название нового сообщества" maxlength="60" required><input id="community-description" placeholder="О чём будет ваше пространство?" maxlength="250"></div>
+          <button class="primary-btn" type="submit">Создать круг <span>↗</span></button>
+        </form>
+        <div class="feed-heading"><span>ОТКРЫТЫЕ КРУГИ</span><span class="feed-heading-line"></span><span class="feed-heading-note">FIND YOUR TRIBE</span></div>
+        <div id="communities-list" class="community-grid"></div>
+      </section>
+
+      <section id="page-profile" class="page hidden">
+        <div class="section-heading"><div><div class="eyebrow">YOUR PERSONAL SPACE</div><h1>Мой профиль<span class="pink-dot">.</span></h1><p class="muted">Твоя история в одном месте.</p></div></div>
+        <div id="profile-card" class="panel profile-card"></div>
+        <div class="feed-heading"><span>МОИ ПУБЛИКАЦИИ</span><span class="feed-heading-line"></span><span class="feed-heading-note">YOUR ARCHIVE</span></div><div id="my-posts" class="feed"></div>
+      </section>
+
+      <section id="page-admin" class="page hidden">
+        <div class="section-heading"><div><div class="eyebrow">BACKSTAGE / CONTROL ROOM</div><h1>Управление<span class="pink-dot">.</span></h1><p class="muted">Инструменты модерации сообщества.</p></div></div>
+        <div class="panel admin-panel"><h2>Пользователи</h2><div id="admin-users"></div></div>
+        <div class="panel admin-panel"><h2>Последние публикации</h2><div id="admin-posts"></div></div>
+      </section>
+      <footer class="main-footer"><span>VELORA SOCIAL CLUB © 2026</span><span>MADE FOR YOUR MOMENTS <b>✳</b></span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

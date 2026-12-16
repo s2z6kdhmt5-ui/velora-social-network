@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111011">
+<title>VELORA — сообщения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.chat-page{max-width:900px;margin:35px auto;padding:0 20px}.chat-brand{margin:0 0 24px}.chat-window{overflow:hidden}.chat-header{padding:20px 23px;border-bottom:1px solid #393135;display:flex;align-items:center;justify-content:space-between}.chat-header h1{font:42px Anton;margin:7px 0 3px}.chat-header .eyebrow{font-size:9px}.connection{font-size:10px;color:#a69b9f}.connection.online{color:#f4b9c9}.chat-messages{height:min(62vh,570px);min-height:300px;overflow-y:auto;padding:22px;background:#151314;display:flex;flex-direction:column;gap:10px}.chat-message{max-width:80%;align-self:flex-start;background:#262024;border:1px solid #493840;padding:11px 14px;border-radius:2px;font-size:12px;line-height:1.5;overflow-wrap:anywhere;color:#f2e8ec}.chat-message .sender{font-weight:800;color:#f4b9c9;margin-right:7px}.chat-controls{padding:17px;display:grid;grid-template-columns:150px 1fr auto;gap:10px;background:#1a1819}.chat-controls input{min-width:0;border:1px solid #493d43;background:#141213;color:#f5eff0;padding:13px;outline:0;border-radius:2px;font-size:11px}.chat-controls input:focus{border-color:#f4b9c9}.chat-note{padding:0 17px 16px;font-size:9px;color:#887c81;background:#1a1819}.chat-back{font-size:10px;color:#f4b9c9}.chat-back:hover{text-decoration:underline}
+@media(max-width:600px){.chat-page{margin:18px auto;padding:0 12px}.chat-header h1{font-size:34px}.chat-controls{grid-template-columns:1fr}.chat-messages{height:58vh}.chat-message{max-width:94%}}
+</style>
+</head>
+<body>
+<main class="chat-page">
+  <div class="brand chat-brand"><span class="brand-mark">V</span><span>VELORA<span class="brand-period">.</span></span></div>
+  <section class="panel chat-window">
+    <header class="chat-header"><div><div class="eyebrow">THE COMMUNITY ROOM</div><h1>Общий чат<span class="pink-dot">.</span></h1><span class="muted tiny">Сообщения видны всем подключённым</span></div><span id="connection-status" class="connection">Подключение…</span></header>
+    <div id="chat" class="chat-messages" aria-live="polite"></div>
+    <form id="chat-form" class="chat-controls"><input type="text" id="usernameInput" placeholder="Твоё имя" maxlength="30" aria-label="Твоё имя"><input type="text" id="messageInput" placeholder="Напиши что-нибудь хорошее…" maxlength="2000" aria-label="Сообщение" required><button id="send-button" class="primary-btn" type="submit" disabled>Отправить ↗</button></form>
+    <div class="chat-note">Будь уважителен к другим участникам. Для работы чата требуется запущенный Node.js WebSocket-сервер.</div>
+  </section>
+  <p style="text-align:center;margin-top:19px"><a class="chat-back" href="index.html">← Вернуться в VELORA</a></p>
+</main>
+<script src="config.js"></script>
+<script>
+const chat=document.getElementById("chat"),status=document.getElementById("connection-status"),sendButton=document.getElementById("send-button"),usernameInput=document.getElementById("usernameInput"),messageInput=document.getElementById("messageInput");
+const configuredServer=(window.SOCIALSPACE_WS_URL||"").trim();let wsUrl;
+if(configuredServer){wsUrl=configuredServer.replace(/^https:/i,"wss:").replace(/^http:/i,"ws:")}else{const protocol=location.protocol==="https:"?"wss:":"ws:";wsUrl=`${protocol}//${location.hostname}:8080`}
+const ws=new WebSocket(wsUrl);
+ws.addEventListener("open",()=>{status.textContent="● ПОДКЛЮЧЕНО";status.classList.add("online");sendButton.disabled=false});
+ws.addEventListener("close",()=>{status.textContent="НЕТ СОЕДИНЕНИЯ";status.classList.remove("online");sendButton.disabled=true});
+ws.addEventListener("error",()=>{status.textContent="ОШИБКА ПОДКЛЮЧЕНИЯ";status.classList.remove("online")});
+ws.addEventListener("message",event=>{const line=document.createElement("div");line.className="chat-message";line.textContent=event.data;chat.appendChild(line);chat.scrollTop=chat.scrollHeight});
+document.getElementById("chat-form").addEventListener("submit",event=>{event.preventDefault();const username=usernameInput.value.trim()||"Аноним",text=messageInput.value.trim();if(!text||ws.readyState!==WebSocket.OPEN)return;ws.send(`${username}: ${text}`);messageInput.value="";messageInput.focus()});
+</script>
+</body></html>
